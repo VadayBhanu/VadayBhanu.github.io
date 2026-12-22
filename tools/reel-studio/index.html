@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reel Studio — Bhanu Pratap Yadav</title><meta name="description" content="Create short vertical videos from photos with cinematic ASCII and particle animations."><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <a class="brand" href="../../" title="Back to Bhanu’s portfolio"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div> REEL<span>STUDIO</span></a>
+  <div class="header-right"><button id="quickUpload" class="button secondary quick-upload">＋ Photo</button><span class="private"><span class="status-dot"></span> Local processing</span><button id="exportVideo" class="button primary"><span>↓</span> Export video</button></div>
+</header>
+<main>
+  <div class="intro"><div><h1>Create a Reel from your photo.</h1><p>Upload, choose an animation, then save your video. Your photo never leaves your device.</p></div></div>
+  <div class="workspace">
+    <aside class="panel left">
+      <div class="section-head"><h2>Source</h2><button class="text-btn" id="demo">Sample</button></div>
+      <div class="source" id="drop">
+        <img id="thumb" alt="Current source photo">
+        <div id="dropOverlay"><button class="button upload" id="upload">＋ Upload photo</button></div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div class="source-meta"><span id="fileName">Sample portrait</span><span id="dimension"></span></div>
+      <div class="section-head framing-title"><h2>Framing</h2><button id="fitReset" class="text-btn">Reset</button></div>
+      <div class="seg" id="framing"><button data-framing="eyes" class="selected">Eyes</button><button data-framing="face">Face</button><button data-framing="fit">Full</button></div>
+      <label class="field">Zoom <output id="zoomValue"></output><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></label>
+      <label class="field">Horizontal <output id="panXValue"></output><input id="panX" type="range" min="0" max="100" value="50"></label>
+      <label class="field">Vertical <output id="panYValue"></output><input id="panY" type="range" min="0" max="100" value="38"></label>
+      <div class="separator"></div>
+      <h2>Presets</h2>
+      <div class="presets" id="presets">
+        <button data-preset="code" class="preset selected"><span class="p-icon code-icon">#@</span><span><strong>ASCII eyes</strong><small>Cinematic code reveal</small></span></button>
+        <button data-preset="matrix" class="preset"><span class="p-icon matrix-icon">⠿</span><span><strong>Dot matrix</strong><small>High-detail halftone</small></span></button>
+        <button data-preset="dust" class="preset"><span class="p-icon dust-icon">✳</span><span><strong>Stardust</strong><small>Portrait from particles</small></span></button>
+        <button data-preset="holo" class="preset"><span class="p-icon holo-icon">◎</span><span><strong>Hologram</strong><small>Depth and electric light</small></span></button>
+        <button data-preset="pixel" class="preset"><span class="p-icon pixel-icon">▦</span><span><strong>Pixel storm</strong><small>Digital fragmentation</small></span></button>
+      </div>
+    </aside>
+    <section class="panel editor">
+      <div class="editor-head"><div><span class="live-dot"></span><strong>Preview</strong></div><div class="editor-head-right"><span id="count"></span><button id="compare" class="text-btn">Original</button><button id="full" class="icon-btn" aria-label="Fullscreen">⛶</button></div></div>
+      <div id="stage" class="stage">
+        <canvas id="canvas" width="720" height="1280" aria-label="Animated portrait"></canvas>
+        <div id="originalWrap" class="original-wrap" hidden><canvas id="original" width="720" height="1280"></canvas></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      </div>
+      <div class="preview-detail"><span id="formatInfo">720 × 1280</span><span id="stageHelp">Touch or move your cursor to disturb the particles</span></div>
+      <div class="timeline">
+        <div class="transport"><button id="replay" class="icon-btn" title="Restart" aria-label="Restart">↻</button><button id="play" class="play-btn" aria-label="Pause animation">Ⅱ</button><button id="loopToggle" class="icon-btn enabled" title="Loop animation" aria-label="Loop animation" aria-pressed="true">↺</button><div class="time"><span id="time">0.0</span> / <span id="total">8.0</span>s</div><button id="capture" class="button secondary">Save frame</button></div>
+        <input id="scrub" class="scrub" type="range" min="0" max="1000" value="0" aria-label="Animation timeline">
+        <div class="time-labels"><span>START</span><span id="holdLabel">REVEAL / HOLD</span><span>END</span></div>
+      </div>
+      <div id="exportReady" class="export-ready" hidden><div><strong>Video ready</strong><p id="exportDetails"></p></div><div class="file-actions"><button id="saveVideo" class="button primary">Save video to device</button><button id="shareVideo" class="button secondary" hidden>Share / Save to Photos</button></div><video id="exportPreview" controls playsinline preload="metadata"></video></div><div class="editor-footer"><span id="status" role="status">Ready</span><span>PNG · video export</span></div>
+    </section>
+    <aside class="panel right">
+      <div class="section-head"><h2>Render settings</h2><button id="reset" class="text-btn">Reset</button></div>
+      <label class="field">Render style<select id="shape"><option value="ascii">ASCII characters</option><option value="dot">Round particles</option><option value="square">Pixel grid</option><option value="line">Light streaks</option></select></label>
+      <label class="field">Palette<select id="palette"><option value="warm">Warm ivory</option><option value="mono">Pure white</option><option value="cyan">Ice blue</option><option value="original">Photo colors</option><option value="gold">Amber gold</option><option value="violet">Ultraviolet</option><option value="green">Terminal green</option></select></label>
+      <label class="field">Detail <output id="densityValue"></output><input id="density" type="range" min="0" max="100" value="75"></label>
+      <label class="field">Brightness <output id="brightnessValue"></output><input id="brightness" type="range" min="-50" max="50" value="12"></label>
+      <label class="field">Contrast <output id="contrastValue"></output><input id="contrast" type="range" min="50" max="220" value="110"></label>
+      <label class="field">Scale <output id="sizeValue"></output><input id="size" type="range" min="60" max="145" value="100"></label>
+      <label class="check"><input id="invert" type="checkbox"> Invert light and dark</label>
+      <div class="separator"></div>
+      <h2>Motion</h2>
+      <label class="field">Animation<select id="effect"><option value="code">Draw-in code</option><option value="assemble">Particle assembly</option><option value="explode">Shatter and reform</option><option value="wave">Ripple</option><option value="swirl">Vortex</option><option value="scan">Scanning reveal</option><option value="drift">Depth drift</option><option value="still">Still image</option></select></label>
+      <label class="field">Strength <output id="intensityValue"></output><input id="intensity" type="range" min="0" max="100" value="72"></label>
+      <label class="field">Duration <output id="durationValue"></output><input id="duration" type="range" min="3" max="15" value="8"></label>
+      <label class="check"><input id="interact" type="checkbox" checked> Interactive particles</label>
+      <div class="separator"></div>
+      <h2>Output</h2>
+      <label class="field">Format<select id="format"><option value="story" selected>Reel / Story · 9:16</option><option value="wide">Landscape · 16:9</option><option value="square">Square · 1:1</option><option value="portrait">Portrait · 4:5</option></select></label>
+      <label class="field">Resolution<select id="quality"><option value="hd">HD</option><option value="full">Full HD</option></select></label>
+    </aside>
+  </div>
+<footer class="portfolio-footer"><a href="../../">Back to Bhanu Pratap Yadav’s portfolio</a><span>Browser-based photo animation · No account needed</span></footer></main><script src="app.js"></script></body></html>
