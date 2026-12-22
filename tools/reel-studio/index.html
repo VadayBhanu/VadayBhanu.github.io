@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reel Studio — Bhanu Pratap Yadav</title><meta name="description" content="Create short vertical videos from photos with cinematic ASCII and particle animations."><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reel Studio — Bhanu Pratap Yadav</title><meta name="description" content="Create short vertical videos from photos and video clips with cinematic ASCII and particle animations."><link rel="stylesheet" href="style.css"></head>
 <body>
 <header>
   <a class="brand" href="../../" title="Back to Bhanu’s portfolio"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div> REEL<span>STUDIO</span></a>
-  <div class="header-right"><button id="quickUpload" class="button secondary quick-upload">＋ Photo</button><span class="private"><span class="status-dot"></span> Local processing</span><button id="exportVideo" class="button primary"><span>↓</span> Export video</button></div>
+  <div class="header-right"><button id="quickUpload" class="button secondary quick-upload">＋ Media</button><span class="private"><span class="status-dot"></span> Local processing</span><button id="exportVideo" class="button primary"><span>↓</span> Export video</button></div>
 </header>
 <main>
-  <div class="intro"><div><h1>Create a Reel from your photo.</h1><p>Upload, choose an animation, then save your video. Your photo never leaves your device.</p></div></div>
+  <div class="intro"><div><h1>Turn photos and videos into art.</h1><p>Upload, choose an animation, then save your video. Photos and videos up to 30 seconds stay on your device.</p></div></div>
   <div class="workspace">
     <aside class="panel left">
       <div class="section-head"><h2>Source</h2><button class="text-btn" id="demo">Sample</button></div>
       <div class="source" id="drop">
-        <img id="thumb" alt="Current source photo">
-        <div id="dropOverlay"><button class="button upload" id="upload">＋ Upload photo</button></div>
-        <input type="file" id="file" accept="image/*" hidden>
+        <img id="thumb" alt="Current source preview">
+        <div id="dropOverlay"><button class="button upload" id="upload">＋ Upload photo or video</button></div>
+        <input type="file" id="file" accept="image/*,video/*" hidden>
       </div>
-      <div class="source-meta"><span id="fileName">Sample portrait</span><span id="dimension"></span></div>
+      <p class="media-note">Images or videos up to 30 seconds</p><div class="source-meta"><span id="fileName">Sample portrait</span><span id="dimension"></span></div>
       <div class="section-head framing-title"><h2>Framing</h2><button id="fitReset" class="text-btn">Reset</button></div>
       <div class="seg" id="framing"><button data-framing="eyes" class="selected">Eyes</button><button data-framing="face">Face</button><button data-framing="fit">Full</button></div>
       <label class="field">Zoom <output id="zoomValue"></output><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></label>
@@ -60,7 +60,7 @@
       <h2>Motion</h2>
       <label class="field">Animation<select id="effect"><option value="code">Draw-in code</option><option value="assemble">Particle assembly</option><option value="explode">Shatter and reform</option><option value="wave">Ripple</option><option value="swirl">Vortex</option><option value="scan">Scanning reveal</option><option value="drift">Depth drift</option><option value="still">Still image</option></select></label>
       <label class="field">Strength <output id="intensityValue"></output><input id="intensity" type="range" min="0" max="100" value="72"></label>
-      <label class="field">Duration <output id="durationValue"></output><input id="duration" type="range" min="3" max="15" value="8"></label>
+      <label class="field" id="photoDuration">Animation duration <output id="durationValue"></output><input id="duration" type="range" min="3" max="30" value="8"></label><div id="videoOptions" hidden><label class="check"><input id="formationIntro" type="checkbox" checked> Form first frame before playback</label><p class="media-note" id="clipInfo"></p><p class="media-note">Original video audio is not included.</p></div>
       <label class="check"><input id="interact" type="checkbox" checked> Interactive particles</label>
       <div class="separator"></div>
       <h2>Output</h2>
@@ -68,4 +68,4 @@
       <label class="field">Resolution<select id="quality"><option value="hd">HD</option><option value="full">Full HD</option></select></label>
     </aside>
   </div>
-<footer class="portfolio-footer"><a href="../../">Back to Bhanu Pratap Yadav’s portfolio</a><span>Browser-based photo animation · No account needed</span></footer></main><script src="app.js?v=2"></script></body></html>
+<footer class="portfolio-footer"><a href="../../">Back to Bhanu Pratap Yadav’s portfolio</a><span>Browser-based photo and video animation · No account needed</span></footer></main><script src="app.js?v=3"></script></body></html>
